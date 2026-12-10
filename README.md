@@ -4,8 +4,10 @@
 
 ## 程序安装包：
 MacOS：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_universal.dmg
+
 windows：暂无
 
+------------------
 ## 本地Web启动
 
 如果不想安装dmg或者exe程序包到电脑中，可以获取项目后在本地用浏览器启动
