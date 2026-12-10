@@ -2,7 +2,15 @@
 
 纯本地运行的批量照片 EXIF 画廊边框工具（基于 Vite + React + TypeScript + Canvas 2D），所有图片解析与高清渲染均在浏览器本地完成，不上传服务器。
 
-## 快速启动
+## 程序安装包：
+MacOS：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_universal.dmg
+windows：暂无
+
+## 本地Web启动
+
+如果不想安装dmg或者exe程序包到电脑中，可以获取项目后在本地用浏览器启动
+
+### 快速启动
 
 ```bash
 npm install
@@ -18,3 +26,4 @@ npm run dev
 - **批量导入与双层编辑**：支持拖拽多图或文件夹，自动读取 EXIF 与匹配 13+ 常见相机品牌 Logo；支持一键将「署名 + 地点」应用到全部照片，并支持单张独立微调。
 - **双通道高清导出**：Chrome / Edge / Arc 支持 File System Access API 直写本地文件夹（同名自动递增编号，不覆盖原片）；Safari 等浏览器自动降级为 ZIP 打包下载。
 - **快捷操作**：`↑` / `↓` 切换队列照片，`⌘E` 导出当前，`⇧⌘E` 批量导出已选。
+
