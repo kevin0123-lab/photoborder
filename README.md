@@ -3,16 +3,16 @@
 纯本地运行的批量照片 EXIF 画廊边框工具（基于 Vite + React + TypeScript + Canvas 2D），所有图片解析与高清渲染均在浏览器本地完成，不上传服务器。
 
 ## 程序安装包：
+
 MacOS：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_universal.dmg
 
 windows：暂无
 
-------------------
-## 本地Web启动
-
 如果不想安装dmg或者exe程序包到电脑中，可以获取项目后在本地用浏览器启动
 
-### 快速启动
+## 本地Web快速启动
+
+终端输入：
 
 ```bash
 npm install
@@ -29,3 +29,70 @@ npm run dev
 - **双通道高清导出**：Chrome / Edge / Arc 支持 File System Access API 直写本地文件夹（同名自动递增编号，不覆盖原片）；Safari 等浏览器自动降级为 ZIP 打包下载。
 - **快捷操作**：`↑` / `↓` 切换队列照片，`⌘E` 导出当前，`⇧⌘E` 批量导出已选。
 
+## 效果预览
+
+导出效果：
+
+![Hasselblad_X2D_Sample_frame (0).jpg](<img/Hasselblad_X2D_Sample_frame (0).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (1).jpg](<img/Hasselblad_X2D_Sample_frame (1).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (2).jpg](<img/Hasselblad_X2D_Sample_frame (2).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (3).jpg](<img/Hasselblad_X2D_Sample_frame (3).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (4).jpg](<img/Hasselblad_X2D_Sample_frame (4).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (5).jpg](<img/Hasselblad_X2D_Sample_frame (5).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (6).jpg](<img/Hasselblad_X2D_Sample_frame (6).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (7).jpg](<img/Hasselblad_X2D_Sample_frame (7).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (8).jpg](<img/Hasselblad_X2D_Sample_frame (8).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (9).jpg](<img/Hasselblad_X2D_Sample_frame (9).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (10).jpg](<img/Hasselblad_X2D_Sample_frame (10).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (11).jpg](<img/Hasselblad_X2D_Sample_frame (11).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (12).jpg](<img/Hasselblad_X2D_Sample_frame (12).jpg>)
+
+<br>
+
+![Hasselblad_X2D_Sample_frame (13).jpg](<img/Hasselblad_X2D_Sample_frame (13).jpg>)
+
+<br>
+
+操作界面：
+
+![ScreenShot_2026-12-10_112528_582@2x.png](img/ScreenShot_2026-12-10_112528_582@2x.png)
+
+<br>
+
+![ScreenShot_2026-12-10_112836_981@2x.png](img/ScreenShot_2026-12-10_112836_981@2x.png)
