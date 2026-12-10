@@ -33,66 +33,14 @@ npm run dev
 
 导出效果：
 
-![Hasselblad_X2D_Sample_frame (0).jpg](<img/Hasselblad_X2D_Sample_frame (0).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (1).jpg](<img/Hasselblad_X2D_Sample_frame (1).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (2).jpg](<img/Hasselblad_X2D_Sample_frame (2).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (3).jpg](<img/Hasselblad_X2D_Sample_frame (3).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (4).jpg](<img/Hasselblad_X2D_Sample_frame (4).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (5).jpg](<img/Hasselblad_X2D_Sample_frame (5).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (6).jpg](<img/Hasselblad_X2D_Sample_frame (6).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (7).jpg](<img/Hasselblad_X2D_Sample_frame (7).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (8).jpg](<img/Hasselblad_X2D_Sample_frame (8).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (9).jpg](<img/Hasselblad_X2D_Sample_frame (9).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (10).jpg](<img/Hasselblad_X2D_Sample_frame (10).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (11).jpg](<img/Hasselblad_X2D_Sample_frame (11).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (12).jpg](<img/Hasselblad_X2D_Sample_frame (12).jpg>)
-
-<br>
-
-![Hasselblad_X2D_Sample_frame (13).jpg](<img/Hasselblad_X2D_Sample_frame (13).jpg>)
+![导出效果预览](<img/overview_grid.jpg>)
 
 <br>
 
 操作界面：
 
-![ScreenShot_2026-12-10_112528_582@2x.png](img/ScreenShot_2026-12-10_112528_582@2x.png)
+![操作界面 1](<img/ScreenShot_2026-12-10_112528_582@2x.png>)
 
 <br>
 
-![ScreenShot_2026-12-10_112836_981@2x.png](img/ScreenShot_2026-12-10_112836_981@2x.png)
+![操作界面 2](<img/ScreenShot_2026-12-10_112836_981@2x.png>)
