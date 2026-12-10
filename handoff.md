@@ -1,8 +1,8 @@
 # Project Handoff
 
-- **更新时间：** 2026-12-10 15:09
-- **当前阶段：** v1.0.0 macOS `.dmg` 打包与 Homebrew Cask 配方生成已完成，待上传 GitHub Release 与 Homebrew Tap
-- **当前状态：** 已在本机完成 Rust 工具链安装、前端构建、Tauri v2 Universal `.dmg` 打包及 `release/Casks/photoborder.rb` 更新
+- **更新时间：** 2026-12-10 17:14
+- **当前阶段：** v1.0.0 已正式开源发布（GitHub Release + Homebrew Tap）
+- **当前状态：** 源码仓库、Release `.dmg` 资产与 `kevin0123-lab/homebrew-tap` Cask 均已上线并验证通过
 
 ## 1. 当前目标
 完成 PhotoBorder v1.0.0 的 Tauri v2 Universal macOS `.dmg` 打包，并通过个人 Homebrew Tap（`kevin0123-lab/tap`）零成本免费分发，同时保持 Web 日常热更新开发不受干扰。
@@ -15,7 +15,9 @@
 - [x] 完成环境依赖安装（Rust 1.100.1 + `aarch64-apple-darwin` / `x86_64-apple-darwin` 双架构目标，配置 `~/.cargo/config.toml` USTC 镜像）与 `npm install && npm run build` 验证
 - [x] 打包产出 Universal macOS 应用与镜像 -> `src-tauri/target/universal-apple-darwin/release/bundle/dmg/PhotoBorder_1.0.0_universal.dmg`（9.07 MiB，`lipo -info` 校验含 `x86_64 arm64`，SHA-256: `f921992f55ee00cdc271c0218a3c4773ce916bffab4a5c56afcb4bea18b93d31`）
 - [x] 运行 `./release/update-cask.sh "" kevin0123-lab` 更新 Cask 配方 -> `release/Casks/photoborder.rb`
-- **当前验证状态：** `npm run build` 退出码 0；`CI=true npm run tauri:build:universal` 退出码 0；`lipo -info` 确认双架构二进制；`shasum -a 256` 与 Cask 配方一致。
+- [x] 创建公开仓库与发布 `v1.0.0` -> `https://github.com/kevin0123-lab/photoborder`、`https://github.com/kevin0123-lab/photoborder/releases/tag/v1.0.0`（已上传 `PhotoBorder_1.0.0_universal.dmg`）
+- [x] 发布 Homebrew Tap -> `https://github.com/kevin0123-lab/homebrew-tap`（`Casks/photoborder.rb` 已线上校验 SHA-256 一致）
+- **当前验证状态：** `npm run build` 退出码 0；`CI=true npm run tauri:build:universal` 退出码 0；`lipo -info` 确认双架构二进制；`gh release view v1.0.0` 与 `raw.githubusercontent.com` 校验一致，`.dmg` 下载链接返回 `302` 直链有效。
 
 ## 3. 关键决策与避坑记录 (Decisions & Pitfalls)
 - **已排除方案：** 放弃前端 `import('@tauri-apps/*')`（未执行 `npm install` 时会导致 Vite 启动直接报错，已改用 `window.__TAURI__` 彻底解耦）；放弃 `tauri-plugin-fs`（规避 macOS 目录 scope 权限拦截，改用 `tauri-plugin-dialog` + Rust 原始二进制命令 `save_export_file`）；放弃 `strictPort: true` 常驻（仅在 `TAURI_ENV_PLATFORM` 下锁定 5173）；`iconutil` 报错已改用标准 PNG-based `.icns` 并经 `sips` 校验。
@@ -27,9 +29,8 @@
 - 无构建或打包阻塞项；`release/Casks/photoborder.rb` 已填入 `kevin0123-lab` 与真实 `.dmg` SHA-256。
 
 ## 5. 下一步行动计划 (Next Steps)
-1. 在 GitHub `kevin0123-lab/photoborder` 创建 `v1.0.0` Release，上传 `PhotoBorder_1.0.0_universal.dmg`。
-2. 将 `release/Casks/photoborder.rb` 推送至 `kevin0123-lab/homebrew-tap` 仓库的 `Casks/photoborder.rb`。
-3. 实机运行 `brew install --cask kevin0123-lab/tap/photoborder` 验证安装与启动（`.dmg` 内原生 `decode_heic` 与目录直出联调）。
+1. 若本机后续安装 Homebrew，可运行 `brew tap kevin0123-lab/tap && brew install --cask photoborder` 做端到端安装抽检，并使用真实 `.heic` / `.hif` 样片验证桌面端 `sips` 解码与目录直出。
+2. 后续迭代 `v1.0.1+` 时，打包新 `.dmg` 后运行 `./release/update-cask.sh` 并同步更新 `kevin0123-lab/homebrew-tap`。
 
 ## 6. 新会话必读文件索引 (Context Pointers)
 - `src-tauri/src/lib.rs`（原生 `decode_heic` 与 `save_export_file` Rust 命令）
