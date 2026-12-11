@@ -4,11 +4,13 @@
 
 ## 程序安装包：
 
-MacOS：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_universal.dmg
+- **macOS（Universal `arm64 + x86_64`）**：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_universal.dmg
+  - Homebrew 安装：`brew tap kevin0123-lab/tap && brew install --cask photoborder`
+- **Windows（64 位安装版 `.exe`）**：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_x64-setup.exe
+- **Windows（免安装便携版 `.zip`）**：https://github.com/kevin0123-lab/photoborder/releases/download/v1.0.0/PhotoBorder_1.0.0_windows_x64_portable.zip
+  - 首次运行若遇 Windows Defender SmartScreen 提示，点击「更多信息」→「仍要运行」即可。
 
-windows：暂无
-
-如果不想安装dmg或者exe程序包到电脑中，可以获取项目后在本地用浏览器启动
+如果不想安装 `.dmg` 或 `.exe` 程序包到电脑中，可以获取项目后在本地用浏览器启动：
 
 ## 本地Web快速启动
 
