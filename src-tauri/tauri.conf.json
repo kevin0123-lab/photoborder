@@ -28,7 +28,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg"],
+    "targets": "all",
     "category": "Photography",
     "shortDescription": "本地照片批量 EXIF 边框与相机水印工具",
     "longDescription": "100% 本地运行的摄影画框工具，支持 14 款美术馆与胶片风格模板、4 套独立主题及自动 EXIF 读取。",
@@ -37,10 +37,17 @@
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
+      "icons/icon.ico",
       "icons/icon.png"
     ],
     "macOS": {
       "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": {
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false
+      }
     }
   }
 }

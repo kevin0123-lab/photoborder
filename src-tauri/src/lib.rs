@@ -95,7 +95,7 @@ fn unique_path_in_dir(dir: &Path, desired_filename: &str) -> PathBuf {
 #[tauri::command]
 async fn decode_heic(request: Request<'_>) -> Result<Response, String> {
     if !cfg!(target_os = "macos") {
-        return Err("仅 macOS 支持系统原生 sips HEIC 解码兜底".to_string());
+        return Err("Windows 暂不支持系统原生深度 HEIC 解码，请先转为 JPG/PNG 后导入".to_string());
     }
 
     let bytes = match request.body() {

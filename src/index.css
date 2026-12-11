@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', sans-serif;
-    --font-editorial: 'Cormorant Garamond', Georgia, 'Songti SC', 'Noto Serif SC', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
   }
 
   html,

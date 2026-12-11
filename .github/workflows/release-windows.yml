@@ -1,0 +1,85 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Target GitHub Release tag to attach Windows artifacts'
+        required: true
+        default: 'v1.0.0'
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: 'src-tauri -> target'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build Tauri NSIS installer
+        run: npx tauri build --bundles nsis
+
+      - name: Prepare Windows installer and portable archive
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $version = $pkg.version
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+
+          $nsisSetup = Get-ChildItem "src-tauri/target/release/bundle/nsis/PhotoBorder_*_x64-setup.exe" | Select-Object -First 1
+          if (-not $nsisSetup) {
+            throw "NSIS setup executable not found!"
+          }
+          Copy-Item $nsisSetup.FullName "release-assets/$($nsisSetup.Name)"
+
+          $exePath = "src-tauri/target/release/photoborder.exe"
+          if (-not (Test-Path $exePath)) {
+            throw "Compiled photoborder.exe not found!"
+          }
+          New-Item -ItemType Directory -Force -Path portable-tmp | Out-Null
+          Copy-Item $exePath "portable-tmp/PhotoBorder.exe"
+          Compress-Archive -Path "portable-tmp/PhotoBorder.exe" -DestinationPath "release-assets/PhotoBorder_${version}_windows_x64_portable.zip" -Force
+
+          Get-ChildItem release-assets | Format-Table Name, Length
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhotoBorder-windows-x64
+          path: release-assets/*
+
+      - name: Upload assets to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.release_tag }}" } else { "${{ github.ref_name }}" }
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title "PhotoBorder $tag" --notes "PhotoBorder $tag"
+          }
+          $files = Get-ChildItem release-assets/* | ForEach-Object { $_.FullName }
+          gh release upload $tag @files --clobber

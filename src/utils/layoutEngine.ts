@@ -88,17 +88,17 @@ export function resolveThemePalette(theme: ThemeId, customBg?: string): ThemePal
 function getFontStack(family: FontFamilyId): string {
   switch (family) {
     case 'serif':
-      return '"Cormorant Garamond", Georgia, "Songti SC", "Noto Serif SC", serif';
+      return '"Cormorant Garamond", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif';
     case 'mono':
-      return '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
+      return '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Microsoft YaHei", monospace';
     case 'sans':
     default:
-      return '"Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif';
+      return '"Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif';
   }
 }
 
 const EDITORIAL_SERIF_STACK =
-  '"Cormorant Garamond", Georgia, "Songti SC", "Noto Serif SC", serif';
+  '"Cormorant Garamond", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif';
 const MONO_STACK = '"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace';
 
 let fontsReadyPromise: Promise<void> | null = null;

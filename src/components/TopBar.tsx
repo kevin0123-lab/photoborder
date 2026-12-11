@@ -24,6 +24,9 @@ export function TopBar({ onExportCurrent, onExportBatch }: TopBarProps) {
   const exportProgress = useStore((s) => s.exportProgress);
 
   const selectedCount = photos.filter((p) => p.selected).length;
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /mac/i.test((navigator as { userAgentData?: { platform?: string } }).userAgentData?.platform || navigator.platform || navigator.userAgent);
 
   return (
     <header className="h-14 shrink-0 border-b border-zinc-800 bg-zinc-950/90 px-4 flex items-center justify-between gap-4 select-none">
@@ -96,7 +99,7 @@ export function TopBar({ onExportCurrent, onExportBatch }: TopBarProps) {
           type="button"
           onClick={onExportCurrent}
           disabled={!activePhotoId || exportProgress.active}
-          title="快捷键 ⌘E"
+          title={isMac ? '快捷键 ⌘E' : '快捷键 Ctrl+E'}
           className="h-8 px-3 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:pointer-events-none"
         >
           <Download className="w-3.5 h-3.5" />
@@ -107,7 +110,7 @@ export function TopBar({ onExportCurrent, onExportBatch }: TopBarProps) {
           type="button"
           onClick={onExportBatch}
           disabled={selectedCount === 0 || exportProgress.active}
-          title="快捷键 ⇧⌘E"
+          title={isMac ? '快捷键 ⇧⌘E' : '快捷键 Ctrl+Shift+E'}
           className="h-8 px-3.5 rounded-md bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:pointer-events-none"
         >
           <Images className="w-3.5 h-3.5" />
